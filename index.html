@@ -422,12 +422,12 @@ footer{background:#1A2E29;padding:44px 48px 26px;}
     <div class="sec-tag" style="color:var(--gold);margin-bottom:10px;">Every engagement begins with an honest conversation</div>
     <div class="form-title">Let's talk.</div>
     <div class="form-sub">No pitch. No pressure. Just clarity about where you are and where you want to go.</div>
-    <form onsubmit="submitForm(event)">
-      <div class="form-row"><label class="form-label">Your name</label><input class="form-input" type="text" placeholder="Your name" required/></div>
-      <div class="form-row"><label class="form-label">Email</label><input class="form-input" type="email" placeholder="you@email.com" required/></div>
-      <div class="form-row"><label class="form-label">Phone / WhatsApp</label><input class="form-input" type="tel" placeholder="+20 1XX XXX XXXX"/></div>
-      <div class="form-row"><label class="form-label">I'm interested in</label><select class="form-select" required><option value="">Select a service area</option><option>Learning Experience Design</option><option>Anchor to Life Movement</option><option>Conscious Business Consulting</option></select></div>
-      <div class="form-row"><label class="form-label">What's on your mind?</label><textarea class="form-input" rows="4" placeholder="Tell me about your project, challenge, or what you're hoping for..." style="resize:vertical;"></textarea></div>
+    <form id="contact-form" action="https://formspree.io/f/xkjwnwjz" method="POST" onsubmit="submitForm(event)">
+      <div class="form-row"><label class="form-label">Your name</label><input class="form-input" type="text" name="name" placeholder="Your name" required/></div>
+      <div class="form-row"><label class="form-label">Email</label><input class="form-input" type="email" name="email" placeholder="you@email.com" required/></div>
+      <div class="form-row"><label class="form-label">Phone / WhatsApp</label><input class="form-input" type="tel" name="phone" placeholder="+20 1XX XXX XXXX"/></div>
+      <div class="form-row"><label class="form-label">I'm interested in</label><select class="form-select" name="service" required><option value="">Select a service area</option><option>Learning Experience Design</option><option>Anchor to Life Movement</option><option>Conscious Business Consulting</option></select></div>
+      <div class="form-row"><label class="form-label">What's on your mind?</label><textarea class="form-input" rows="4" name="message" placeholder="Tell me about your project, challenge, or what you're hoping for..." style="resize:vertical;"></textarea></div>
       <div class="form-row"><label class="form-label">I'd like to</label>
         <label class="radio-label"><input type="radio" name="next" value="call" checked/> Book a free 30-min one-to-one call</label>
         <label class="radio-label"><input type="radio" name="next" value="demo"/> Receive a demo of what you can offer me</label>
@@ -503,7 +503,7 @@ function openCase(i){
   document.getElementById('modalTags').innerHTML=c.tags.map(t=>`<span class="modal-tag-pill">${t}</span>`).join('');
   document.getElementById('caseModal').classList.add('open');
 }
-function submitForm(e){e.preventDefault();document.getElementById('form-msg').style.display='block';e.target.reset();}
+function submitForm(e){e.preventDefault();var form=document.getElementById('contact-form');var btn=form.querySelector('.form-submit');var orig=btn.textContent;btn.textContent='Sending...';btn.disabled=true;fetch(form.action,{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}}).then(function(r){if(r.ok){form.reset();document.getElementById('form-msg').style.display='block';btn.textContent='Sent!';}else{btn.textContent='Error — try again';btn.disabled=false;}}).catch(function(){btn.textContent='Error — try again';btn.disabled=false;});}
 </script>
 </body>
 </html>
